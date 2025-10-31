@@ -34,17 +34,18 @@ async function getCatImage() {
 async function getWeather() {
   try {
     const response = await fetch(
-      "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,weather_code&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch"
+      "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=74.01&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,weather_code&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch"
     );
     const data = await response.json();
 
       const weatherContainer = document.getElementById("weather-output");
       applyFade(weatherContainer);
     
-    weatherContainer.innerHTML = `
+      weatherContainer.innerHTML = `
+            <h3>New York City</h3>
             <p>Time: ${data.current.time}</p>
             <p>Temperature: ${data.current.temperature_2m}°F</p>
-            <p>Wind Speed: ${data.current.windspeed_10m} mph/h</p>
+            <p>Wind Speed: ${data.current.wind_speed_10m} mph/h</p>
             <p>Weather Code: ${data.current.weather_code}</p>
         `;
   } catch (error) {
